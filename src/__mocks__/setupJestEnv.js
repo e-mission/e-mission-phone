@@ -4,13 +4,16 @@
 */
 const { TextDecoder, TextEncoder } = require('util');
 const { URL, URLSearchParams } = require('url');
+const { clearImmediate } = require('timers');
 
 global.TextDecoder = TextDecoder;
 global.TextEncoder = TextEncoder;
+global.clearImmediate = clearImmediate;
 global.URL = URL;
 global.URLSearchParams = URLSearchParams;
 window.TextDecoder = TextDecoder;
 window.TextEncoder = TextEncoder;
+window.clearImmediate = clearImmediate;
 window.URL = URL;
 window.URLSearchParams = URLSearchParams;
 
