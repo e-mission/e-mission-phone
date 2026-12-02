@@ -13,7 +13,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
 
       - name: Setup the Node environment
         run: bash setup/setup_dependencies.sh
@@ -22,7 +22,7 @@ jobs:
         run: npm test
 
       - name: Upload exact version(s) of packages used
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: versions-results
           path: |
@@ -30,7 +30,7 @@ jobs:
             ./coverage/coverage-final.json
 
       - name: Upload coverage reports to Codecov
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           files: ./coverage/coverage-final.json

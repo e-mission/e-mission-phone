@@ -37,7 +37,7 @@ jobs:
           brew install bash
       
       # Checks-out your repository under $GITHUB_WORKSPACE, so your job can access it
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v7
       
       # Runs a single command using the runners shell
       - name: Prints related environment variables so that we can know what to set 
