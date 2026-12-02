@@ -37,7 +37,7 @@ jobs:
         brew untap aws/tap || true
         brew trust azure/bicep
         brew install bash
-    - uses: actions/checkout@v2
+    - uses: actions/checkout@v7
 
     # Runs a single command using the runners shell
     - name: Print the current SDK root and version
