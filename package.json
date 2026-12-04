@@ -108,7 +108,7 @@
     "e-mission-common": "github:e-mission/e-mission-common#semver:0.6.6",
     "enketo-core": "^6.1.7",
     "enketo-transformer": "^4.0.0",
-    "expo": "^55.0.31",
+    "expo": "^58.1.1",
     "expo-device": "^6.0.2",
     "expo-status-bar": "~1.11.1",
     "fast-xml-parser": "^5.12.1",
