@@ -1,8 +1,36 @@
 version: 2
 updates:
-  # Cooldowns apply to version updates, not security updates.
+  # Security PRs target the default branch (master) and are alert-driven.
+  # Dependabot requires a schedule but does not schedule or cool down security fixes.
+  # Major security fixes outside these groups can still open individual PRs.
   - package-ecosystem: 'npm'
     directory: '/'
+    open-pull-requests-limit: 0
+    schedule:
+      interval: 'weekly'
+      day: 'thursday'
+    groups:
+      npm-security:
+        applies-to: 'security-updates'
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    open-pull-requests-limit: 0
+    schedule:
+      interval: 'weekly'
+      day: 'thursday'
+    groups:
+      github-actions-security:
+        applies-to: 'security-updates'
+        patterns: ['*']
+        update-types: ['minor', 'patch']
+
+  # Routine version updates include major releases and target dev.
+  - package-ecosystem: 'npm'
+    directory: '/'
+    target-branch: 'dev'
     schedule:
       interval: 'weekly'
       day: 'thursday'
@@ -15,6 +43,7 @@ updates:
 
   - package-ecosystem: 'github-actions'
     directory: '/'
+    target-branch: 'dev'
     schedule:
       interval: 'weekly'
       day: 'thursday'
